@@ -35,6 +35,13 @@ export const COLORS = {
     surfaceMuted: "#F7F5FD",
     surfaceAccent: "#EDE8FB",
     surfaceAccentLight: "#F4F1FC",
+    supportBorder: "#D9D9D9",
+    supportIconBg: "#DAD8FF",
+    supportCallout: "#F1ECFB",
+    supportMuted: "#86868E",
+    supportSecondary: "#475569",
+    supportText: "#000000",
+    supportCalloutIcon: "#E2D6FC",
 
     // Buttons
     button: "#7E56D8",
