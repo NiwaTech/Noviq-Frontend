@@ -1,15 +1,17 @@
 "use client";
 import Logo from "@/components/ui/logo";
 import Image from "next/image";
+import localFont from "next/font/local";
 import { COLORS } from "@/lib/constants";
 import { Settings, Support, Home, Projects, Logout, Star, TemplatesIcon } from "@/components/ui/icons";
 import { useNavigate } from "@/lib/hooks/router";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { Clapperboard, FolderClock, PanelLeftClose, PanelLeftOpen, PlusCircle, Search, UserRound, X } from "lucide-react";
+import { Clapperboard, FolderClock, PanelLeftClose, PanelLeftOpen, PlusCircle, Search, X } from "lucide-react";
 
 
 const AI_SPACE = "aispace";
+const inter = localFont({ src: "../screens/FAQS/fonts/Inter-Variable.ttf", weight: "100 900", display: "swap" });
 const supportIcons = { "": ["nav-home", 20], aispace: ["nav-ai", 27], projects: ["nav-projects", 24], templates: ["nav-templates", 20], settings: ["nav-settings", 24], support: ["nav-support", 24] };
 
 const mainPaths = [
@@ -105,16 +107,7 @@ export default function DesktopSideNav({ onSelect }) {
         <>
         {isHelpCenter && (
             <>
-            <details className="fixed right-4 top-4 z-50 sm:hidden" onKeyDown={(event) => { if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }}>
-                <summary aria-label="Profile menu, Support is active" className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border-2 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden" style={{ backgroundColor: COLORS.primaryLight, borderColor: COLORS.primary, color: COLORS.primaryDark }}><UserRound size={21} aria-hidden="true" /></summary>
-                <div className="absolute right-0 top-full mt-2 w-48 rounded-xl border bg-white p-1 shadow-lg" style={{ borderColor: COLORS.border }}>
-                    {[...secondaryPaths, { label: "Logout", value: "logout", icon: Logout }].map(({ label, value }) => {
-                        const asset = value === "logout" ? ["nav-logout", 20] : supportIcons[value];
-                        return <button key={value} type="button" aria-current={value === "support" ? "page" : undefined} onClick={(event) => { event.currentTarget.closest("details").open = false; if (value === "logout") navigate.to("logout"); else handleClick(value); }} className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px]" style={{ color: value === "support" ? COLORS.primaryDark : COLORS.text, backgroundColor: value === "support" ? COLORS.surfaceAccent : "transparent" }}><Image src={`/faq/icons/${asset[0]}.svg`} alt="" width={asset[1]} height={asset[1]} /><span>{label}</span></button>;
-                    })}
-                </div>
-            </details>
-            <nav aria-label="Workspace navigation" className="fixed inset-x-0 bottom-0 z-50 border-t px-2 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom,0px))] sm:hidden" style={{ backgroundColor: COLORS.primaryLight, borderColor: COLORS.border }}>
+            <nav aria-label="Workspace navigation" className={cn(inter.className, "fixed inset-x-0 bottom-0 z-50 border-t px-2 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom,0px))] sm:hidden")} style={{ backgroundColor: COLORS.primaryLight, borderColor: COLORS.border }}>
                 <div className="grid grid-cols-5">
                     {mainPaths.map(({ label, value, icon: Icon }) => {
                         const isActive = selected === value;
@@ -147,6 +140,7 @@ export default function DesktopSideNav({ onSelect }) {
             className={cn(
                 "flex flex-col h-screen shrink-0 pb-5 overflow-y-auto overflow-x-hidden custom-scrollbar",
                 "transition-[width] duration-200 ease-in-out",
+                isHelpCenter && inter.className,
                 isHelpCenter && "hidden sm:flex",
                 hidden ? "w-0 px-0 invisible pointer-events-none" : expanded ? "w-44 px-1.5" : selected === "support" ? "w-[90px] px-1.5" : "w-24 px-1.5"
             )}

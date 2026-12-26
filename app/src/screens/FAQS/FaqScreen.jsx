@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { Bell, UserRound, X } from "lucide-react";
+import { Bell, X } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { COLORS } from "@/lib/constants";
 import { useNavigate } from "@/lib/hooks/router";
@@ -33,14 +33,13 @@ export default function FaqScreen() {
     <div className="mx-auto max-w-[1238px] pb-[calc(6rem+env(safe-area-inset-bottom))] text-sm sm:pb-8 xl:ml-[16px] xl:mr-0" style={{ color: COLORS.text }}>
       <header className="relative flex items-center gap-3 py-[10px]">
         <span className="rounded-full p-[5px] text-white" style={{ backgroundColor: COLORS.primary }}><Image src="/faq/icons/headset.svg" alt="" width={18} height={18} /></span>
-        <div className="min-w-0 max-sm:pr-12"><h1 className="text-xl font-semibold">Help Center</h1><p className="text-xs" style={{ color: COLORS.textLight }}>Find answers and get the help you need</p></div>
+        <div className="min-w-0"><h1 className="text-xl font-semibold">Help Center</h1><p className="text-xs" style={{ color: COLORS.textLight }}>Find answers and get the help you need</p></div>
         <div className="ml-auto hidden items-center gap-2 md:flex">
           <button type="button" onClick={() => document.getElementById("faq-search")?.focus()} className="flex h-[33px] w-[220px] items-center gap-2 rounded-lg border px-3 text-left text-[11px]" style={{borderColor: COLORS.border, color: COLORS.textLight}}><Image src="/faq/icons/search.svg" alt="" width={17} height={17} />Search FAQ</button>
           <button type="button" aria-label="Notifications" aria-expanded={headerPanel === "notifications"} onClick={() => setHeaderPanel(headerPanel === "notifications" ? "" : "notifications")} className="rounded-lg p-2" style={{backgroundColor: COLORS.primaryLight, color: COLORS.primary}}><Bell size={17} /></button>
           <span className="rounded-lg px-3 py-2 text-xs text-white" style={{backgroundColor: COLORS.primary}}>Credits unavailable</span>
-          <button type="button" aria-label="Account information" aria-expanded={headerPanel === "account"} onClick={() => setHeaderPanel(headerPanel === "account" ? "" : "account")} className="rounded-full p-2" style={{backgroundColor: COLORS.primaryLight, color: COLORS.primary}}><UserRound size={17} /></button>
         </div>
-        {headerPanel && <div role="status" className="absolute right-0 top-full z-20 rounded-lg border bg-white p-3 text-xs shadow-sm" style={{borderColor: COLORS.border}}>{headerPanel === "account" ? "Account information is unavailable." : "Notifications are unavailable."}</div>}
+        {headerPanel && <div role="status" className="absolute right-0 top-full z-20 rounded-lg border bg-white p-3 text-xs shadow-sm" style={{borderColor: COLORS.border}}>Notifications are unavailable.</div>}
       </header>
       <div className="my-5 flex items-center gap-3 text-xs"><button type="button" aria-label="Back to workspace" onClick={() => navigate.to('/workspace')} className="rounded p-1 focus-visible:outline-2 focus-visible:outline-offset-2"><Image src="/faq/icons/back.svg" alt="" width={18} height={18} /></button><span>Help center &gt; <strong>FAQs</strong></span></div>
       <section id="faq-intro" className="relative overflow-hidden rounded-[10px] p-6 lg:h-[235px] lg:px-[23px] lg:pt-[34px]" style={{ backgroundColor: COLORS.surfaceAccent }}>
