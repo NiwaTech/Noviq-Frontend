@@ -420,7 +420,7 @@ export default function WorkspaceDashboardPage() {
                 <div
                   role="menu"
                   aria-label="Profile options"
-                  className="absolute right-0 z-40 mt-2 w-52 rounded-2xl border p-2 shadow-md"
+                  className="absolute right-0 z-40 mt-2 w-52 rounded-2xl border p-2 shadow-md max-sm:left-0 max-sm:right-auto"
                   style={{
                     borderColor: COLORS.border,
                     backgroundColor: COLORS.cardBg,
@@ -448,6 +448,9 @@ export default function WorkspaceDashboardPage() {
                   >
                     Account &amp; Billing
                   </button>
+                  <a role="menuitem" href="mailto:Niwatech.company@gmail.com" className="flex w-full items-center rounded-xl px-3 py-2 text-left text-xs font-medium focus-visible:outline-2" style={{ color: COLORS.text }}>Contact Support</a>
+                  <button type="button" role="menuitem" disabled className="flex w-full items-center rounded-xl px-3 py-2 text-left text-xs opacity-60" style={{ color: COLORS.textMuted }}>Settings unavailable</button>
+                  <button type="button" role="menuitem" disabled className="flex w-full items-center rounded-xl px-3 py-2 text-left text-xs opacity-60" style={{ color: COLORS.textMuted }}>Logout unavailable</button>
                   <button
                     type="button"
                     role="menuitem"

@@ -1,5 +1,7 @@
 "use client";
 import Logo from "@/components/ui/logo";
+import Image from "next/image";
+import localFont from "next/font/local";
 import { COLORS } from "@/lib/constants";
 import { Settings, Support, Home, Projects, Logout, Star, TemplatesIcon } from "@/components/ui/icons";
 import { useNavigate } from "@/lib/hooks/router";
@@ -9,6 +11,8 @@ import { Clapperboard, FolderClock, PanelLeftClose, PanelLeftOpen, PlusCircle, S
 
 
 const AI_SPACE = "aispace";
+const inter = localFont({ src: "../screens/FAQS/fonts/Inter-Variable.ttf", weight: "100 900", display: "swap" });
+const supportIcons = { "": ["nav-home", 20], aispace: ["nav-ai", 27], projects: ["nav-projects", 24], templates: ["nav-templates", 20], settings: ["nav-settings", 24], support: ["nav-support", 24] };
 
 const mainPaths = [
     { label: "Dashboard", value: "", icon: Home },
@@ -38,6 +42,8 @@ export default function DesktopSideNav({ onSelect }) {
     const [activeChat, setActiveChat] = useState(null);
     const [collapsed, setCollapsed] = useState(false);
     const navigate = useNavigate();
+    const isHelpCenter = navigate.pathname.startsWith("/workspace/support");
+    const selected = isHelpCenter ? "support" : active;
 
     // Expanded only while Noviq AI is active AND the user hasn't hidden the panel
     const expanded = active === AI_SPACE && !collapsed;
@@ -56,11 +62,11 @@ export default function DesktopSideNav({ onSelect }) {
         setActive(value);
         if (value === AI_SPACE) setCollapsed(false);
         if (value !== AI_SPACE) setSearchQuery("");
-        navigate.to(`/workspace/${value}`, { relative: false });
+        navigate.to(value === "support" ? "/workspace/support/faqs" : `/workspace/${value}`, { relative: false });
     };
 
     const renderItem = ({ label, value, icon: Icon }) => {
-        const isActive = active === value;
+        const isActive = selected === value;
         const highlighted = isActive || hovered === value;
 
         return (
@@ -77,12 +83,12 @@ export default function DesktopSideNav({ onSelect }) {
                     )}
                     style={{ color: highlighted ? COLORS.iconActive : COLORS.iconIdle }}
                 >
-                    <Icon
+                    {selected === "support" && supportIcons[value] ? <Image src={`/faq/icons/${supportIcons[value][0]}.svg`} alt="" width={supportIcons[value][1]} height={supportIcons[value][1]} className="max-w-none" /> : <Icon
                         width={15}
                         height={15}
                         color={highlighted ? COLORS.iconActive : COLORS.iconIdle}
                         fill={highlighted ? COLORS.iconFill : "none"}
-                    />
+                    />}
                 </div>
                 <span
                     className={cn(
@@ -99,6 +105,24 @@ export default function DesktopSideNav({ onSelect }) {
 
     return (
         <>
+        {isHelpCenter && (
+            <>
+            <nav aria-label="Workspace navigation" className={cn(inter.className, "fixed inset-x-0 bottom-0 z-50 border-t px-2 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom,0px))] sm:hidden")} style={{ backgroundColor: COLORS.primaryLight, borderColor: COLORS.border }}>
+                <div className="grid grid-cols-5">
+                    {mainPaths.map(({ label, value, icon: Icon }) => {
+                        const isActive = selected === value;
+                        const asset = supportIcons[value];
+                        return (
+                            <button key={value} type="button" aria-current={isActive ? "page" : undefined} onClick={() => handleClick(value)} className={cn("flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-1 rounded-lg text-[10px] leading-none focus-visible:outline-2 focus-visible:outline-offset-[-2px]", isActive && "font-semibold")} style={{ color: isActive ? COLORS.primaryDark : COLORS.iconIdle, backgroundColor: isActive ? COLORS.surfaceAccent : "transparent" }}>
+                                <span className="flex h-6 items-center justify-center">{asset ? <Image src={`/faq/icons/${asset[0]}.svg`} alt="" width={asset[1]} height={asset[1]} /> : <Icon size={20} />}</span>
+                                <span className="truncate">{label}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            </nav>
+            </>
+        )}
         {hidden && (
             <button
                 onClick={() => setCollapsed(false)}
@@ -116,7 +140,9 @@ export default function DesktopSideNav({ onSelect }) {
             className={cn(
                 "flex flex-col h-screen shrink-0 pb-5 overflow-y-auto overflow-x-hidden custom-scrollbar",
                 "transition-[width] duration-200 ease-in-out",
-                hidden ? "w-0 px-0 invisible pointer-events-none" : expanded ? "w-44 px-1.5" : "w-24 px-1.5"
+                isHelpCenter && inter.className,
+                isHelpCenter && "hidden sm:flex",
+                hidden ? "w-0 px-0 invisible pointer-events-none" : expanded ? "w-44 px-1.5" : selected === "support" ? "w-[90px] px-1.5" : "w-24 px-1.5"
             )}
             style={{
                 backgroundColor: COLORS.primaryLight,
@@ -257,12 +283,12 @@ export default function DesktopSideNav({ onSelect }) {
                     className="flex flex-col items-center gap-1 w-full py-2 mt-3 rounded-lg transition-colors hover:bg-[var(--nav-hover)]/60"
                 >
                     <div className="flex items-center justify-center h-4 w-4 shrink-0" style={{ color: COLORS.iconIdle }}>
-                        <Logout
+                        {selected === "support" ? <Image src="/faq/icons/nav-logout.svg" alt="" width={20} height={20} className="max-w-none" /> : <Logout
                             width={15}
                             height={15}
                             color={hovered === "logout" ? COLORS.iconActive : COLORS.iconIdle}
                             fill={hovered === "logout" ? COLORS.iconFill : "none"}
-                        />
+                        />}
                     </div>
                     <span className="text-[9px] leading-none font-medium" style={{ color: COLORS.iconIdle }}>
                         Logout
