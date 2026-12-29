@@ -5,6 +5,7 @@ import { Settings, Support, Home, Projects, Logout, Star, TemplatesIcon } from "
 import { useNavigate } from "@/lib/hooks/router";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
+import { faqNavigationTarget } from "@/screens/FAQS/faqNavigation.mjs";
 import { Clapperboard, FolderClock, PanelLeftClose, PanelLeftOpen, PlusCircle, Search, X } from "lucide-react";
 
 
@@ -56,16 +57,19 @@ export default function DesktopSideNav({ onSelect }) {
         setActive(value);
         if (value === AI_SPACE) setCollapsed(false);
         if (value !== AI_SPACE) setSearchQuery("");
-        navigate.to(`/workspace/${value}`, { relative: false });
+        // Keep the complete query string, including repeated keys, while entering or leaving FAQ.
+        navigate.to(faqNavigationTarget(value, navigate.pathname, window.location.search), { relative: false });
     };
 
     const renderItem = ({ label, value, icon: Icon }) => {
-        const isActive = active === value;
+        const isFaq = navigate.pathname === "/workspace/support/faqs";
+        const isActive = value === "support" ? isFaq : !isFaq && active === value;
         const highlighted = isActive || hovered === value;
 
         return (
             <button
                 key={value}
+                aria-current={isActive ? "page" : undefined}
                 onClick={() => handleClick(value)}
                 onMouseEnter={() => setHovered(value)}
                 onMouseLeave={() => setHovered(null)}
