@@ -2,16 +2,16 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { Bug, ChevronRight, Clock, File, Folder, Lightbulb, Rocket, Upload, UserRound, X } from "lucide-react";
+import { Bug, ChevronRight, Clock, File, Folder, Lightbulb, Rocket, Upload, UserRound, X, Headset } from "lucide-react";
 import { COLORS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import FaqHeader from "@/screens/FAQS/FaqHeader";
 import FaqSearchBar from "@/screens/FAQS/FaqSearchBar";
 import FaqAccordion from "@/screens/FAQS/FaqAccordion";
 import { faqs } from "@/screens/FAQS/faqData";
 import { filterFaqs } from "@/screens/FAQS/faqSearch.mjs";
 import hero from "@/screens/FAQS/assets/hero.png";
 import support from "@/screens/FAQS/assets/support.png";
+import TopNav from "@/navigation/TopNav";
 
 const categories = [
   { name: "Getting started", icon: Rocket, background: "#f1ecfb" },
@@ -35,9 +35,17 @@ export default function FaqScreen() {
   const reset = () => { setQuery(""); setCategory(""); };
   const showQuestion = (id) => { reset(); setOpen(id); document.getElementById("faq-questions")?.scrollIntoView({ behavior: "smooth" }); };
 
+  const topnavtitlecomponent = (
+    <div className="flex min-w-0 items-center gap-3">
+      <span className="rounded-full p-[5px] text-white" style={{ backgroundColor: COLORS.primary }}><Headset size={18} aria-hidden="true" /></span>
+      <div className="min-w-0"><h1 className="text-xl font-semibold">Help Center</h1><p className="text-xs" style={{ color: COLORS.textLight }}>Find answers and get the help you need</p></div>
+    </div>
+  )
+
   return (
     <div className="w-full max-w-[1238px] pb-8 text-sm xl:ml-[10px]" style={{ color: COLORS.text }}>
-      <FaqHeader />
+      <TopNav topnavtitlecomponent={topnavtitlecomponent} />
+
       <section id="faq-intro" className="relative overflow-hidden rounded-[10px] p-6 lg:h-[235px] lg:px-[23px] lg:pt-[34px]" style={{ backgroundColor: COLORS.surfaceAccent }}>
         <div className="relative z-10 max-w-xl">
           <h2 className="text-2xl font-semibold sm:text-3xl">Frequently Asked Questions</h2>
